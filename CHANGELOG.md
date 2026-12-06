@@ -1,5 +1,11 @@
 # Change Logs
 
+## v3.1.2
+
+ - `export`: one column group per row ( `第 N 筆 / field title` ), with a `placeholder` column when there is no row
+ - upgrade `@plotdb/srcbuild` and `fedep` ( npm audit: no high / critical left )
+
+
 ## v3.1.1
 
  - apply `field.display` from `@makeform/table:init` to adder fields as well, so fields in the add popup
