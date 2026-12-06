@@ -13,11 +13,13 @@ module.exports =
         "新增": "Add"
         "刪除": "Delete"
         "無資料": "No data"
+        entry: '#{n}'
       "zh-TW":
         "加入": "加入"
         "新增": "新增"
         "刪除": "刪除"
         "無資料": "無資料"
+        entry: "第 {n} 筆"
   init: (opt) ->
     opt.pubsub.on \inited, (o = {}) ~> @ <<< o
     opt.pubsub.fire \subinit, mod: mod.call @, opt
@@ -237,6 +239,22 @@ mod = ({root, ctx, data, parent, t, manager, pubsub}) ->
                   .then ->
                     bi.transform \i18n
                     itf.render!
+  # one column group per row ( e.g., `第 2 筆 / field title` ), in field order.
+  export: ->
+    fs = fields!
+    keys = fs.map (o, i) ~> @mod.child.getkey o, i
+    titles = fs.map (o, i) -> hitf!totext((o.meta or {}).title or o.title) or "#{i + 1}"
+    label = t(\entry)
+    cols = []
+    (@value! or []).map (row, i) ->
+      n = if ~label.indexOf('{n}') => label.replace('{n}', i + 1) else "(#{i + 1})"
+      vs = {}
+      (row.list or []).map -> vs[it.key] = it.value
+      keys.map (k, j) -> cols.push {uid: "#{i + 1}|#k", path: [n, titles[j]], sort-key: [i, j], value: vs[k]}
+    # an empty column when there is no row, so the group won't vanish from sheets. see @makeform/nest.
+    if !cols.length => cols = [{uid: "", path: [], sort-key: [], value: '', placeholder: true}]
+    cols
+
   render: ->
     @mod.child.metamap = Object.fromEntries(fields!map (o,i) ~> [@mod.child.getkey(o,i) ,o])
     @mod.child.view.render!

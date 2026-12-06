@@ -1,13 +1,13 @@
 {
   "name": "@makeform/table",
-  "version": "3.1.1",
+  "version": "3.1.2",
   "description": "",
   "scripts": {},
   "keywords": [],
   "author": "zbryikt",
   "license": "MIT",
   "devDependencies": {
-    "@plotdb/srcbuild": "^0.0.71",
-    "fedep": "^1.7.6"
+    "@plotdb/srcbuild": "^0.1.13",
+    "fedep": "^1.9.0"
   }
 }
